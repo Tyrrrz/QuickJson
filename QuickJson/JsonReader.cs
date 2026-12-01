@@ -40,9 +40,8 @@ internal class JsonReader(string source)
     }
 
     private bool TryRead(string expectedString) =>
-        TryRead(
-            expectedString.Length,
-            s => string.Equals(s, expectedString, StringComparison.Ordinal)
+        TryRead(expectedString.Length, s =>
+            string.Equals(s, expectedString, StringComparison.Ordinal)
         )
             is not null;
 
