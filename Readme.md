@@ -28,6 +28,7 @@
 
 > [!TIP]
 > You can use [**Binternal**](https://github.com/Tyrrrz/Binternal) to internalize this library if you prefer to avoid taking an external dependency.
+> Alternatively, you can also use the `1.x` version of this library, which was provided in a source-only package.
 
 ## Usage
 
