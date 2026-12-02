@@ -1,13 +1,11 @@
 using System;
 using AwesomeAssertions;
-using Xunit;
-using Xunit.Abstractions;
 
 namespace QuickJson.Tests;
 
-public class JsonSpecs(ITestOutputHelper testOutput)
+public class JsonSpecs
 {
-    [Fact]
+    [Test]
     public void I_can_parse_JSON_containing_a_null_value()
     {
         // Act
@@ -20,7 +18,7 @@ public class JsonSpecs(ITestOutputHelper testOutput)
         json.Should().BeOfType<JsonNull>();
     }
 
-    [Fact]
+    [Test]
     public void I_can_parse_JSON_containing_a_true_value()
     {
         // Act
@@ -35,7 +33,7 @@ public class JsonSpecs(ITestOutputHelper testOutput)
         value.Should().BeTrue();
     }
 
-    [Fact]
+    [Test]
     public void I_can_parse_JSON_containing_a_false_value()
     {
         // Act
@@ -50,7 +48,7 @@ public class JsonSpecs(ITestOutputHelper testOutput)
         value.Should().BeFalse();
     }
 
-    [Fact]
+    [Test]
     public void I_can_parse_JSON_containing_an_integer_number()
     {
         // Act
@@ -65,7 +63,7 @@ public class JsonSpecs(ITestOutputHelper testOutput)
         value.Should().Be(1234);
     }
 
-    [Fact]
+    [Test]
     public void I_can_parse_JSON_containing_a_negative_integer_number()
     {
         // Act
@@ -80,7 +78,7 @@ public class JsonSpecs(ITestOutputHelper testOutput)
         value.Should().Be(-1234);
     }
 
-    [Fact]
+    [Test]
     public void I_can_parse_JSON_containing_a_floating_point_number()
     {
         // Act
@@ -95,7 +93,7 @@ public class JsonSpecs(ITestOutputHelper testOutput)
         value.Should().Be(1234.56);
     }
 
-    [Fact]
+    [Test]
     public void I_can_parse_JSON_containing_a_negative_floating_point_number()
     {
         // Act
@@ -110,7 +108,7 @@ public class JsonSpecs(ITestOutputHelper testOutput)
         value.Should().Be(-1234.56);
     }
 
-    [Fact]
+    [Test]
     public void I_can_parse_JSON_containing_a_floating_point_number_in_exponential_notation()
     {
         // Act
@@ -125,7 +123,7 @@ public class JsonSpecs(ITestOutputHelper testOutput)
         value.Should().Be(12.3456);
     }
 
-    [Fact]
+    [Test]
     public void I_can_parse_JSON_containing_a_negative_floating_point_number_in_exponential_notation()
     {
         // Act
@@ -140,7 +138,7 @@ public class JsonSpecs(ITestOutputHelper testOutput)
         value.Should().Be(-12.3456);
     }
 
-    [Fact]
+    [Test]
     public void I_can_parse_JSON_containing_a_zero_number()
     {
         // Act
@@ -155,7 +153,7 @@ public class JsonSpecs(ITestOutputHelper testOutput)
         value.Should().Be(0);
     }
 
-    [Fact]
+    [Test]
     public void I_can_parse_JSON_containing_a_string()
     {
         // Act
@@ -172,7 +170,7 @@ public class JsonSpecs(ITestOutputHelper testOutput)
         value.Should().Be("foo");
     }
 
-    [Fact]
+    [Test]
     public void I_can_parse_JSON_containing_an_empty_string()
     {
         // Act
@@ -189,7 +187,7 @@ public class JsonSpecs(ITestOutputHelper testOutput)
         value.Should().Be("");
     }
 
-    [Fact]
+    [Test]
     public void I_can_parse_JSON_containing_a_string_with_escaped_characters()
     {
         // Act
@@ -206,7 +204,7 @@ public class JsonSpecs(ITestOutputHelper testOutput)
         value.Should().Be("\tfoo \\ \" / \b \f bar\r\n");
     }
 
-    [Fact]
+    [Test]
     public void I_can_parse_JSON_containing_a_string_with_invalid_escaped_characters()
     {
         // Act
@@ -223,7 +221,7 @@ public class JsonSpecs(ITestOutputHelper testOutput)
         value.Should().Be("foo \\x");
     }
 
-    [Fact]
+    [Test]
     public void I_can_parse_JSON_containing_a_string_with_an_escaped_unicode_literal()
     {
         // Act
@@ -240,7 +238,7 @@ public class JsonSpecs(ITestOutputHelper testOutput)
         value.Should().Be("fooøbar");
     }
 
-    [Fact]
+    [Test]
     public void I_can_parse_JSON_containing_a_string_with_an_invalid_escaped_unicode_literal()
     {
         // Act
@@ -257,7 +255,7 @@ public class JsonSpecs(ITestOutputHelper testOutput)
         value.Should().Be("foo \\u123");
     }
 
-    [Fact]
+    [Test]
     public void I_can_parse_JSON_containing_an_array()
     {
         // Act
@@ -278,7 +276,7 @@ public class JsonSpecs(ITestOutputHelper testOutput)
         value3.Should().BeTrue();
     }
 
-    [Fact]
+    [Test]
     public void I_can_parse_JSON_containing_an_object()
     {
         // Act
@@ -303,7 +301,7 @@ public class JsonSpecs(ITestOutputHelper testOutput)
         value3.Should().BeTrue();
     }
 
-    [Fact]
+    [Test]
     public void I_can_parse_JSON_containing_a_complex_nested_structure()
     {
         // Act
@@ -370,7 +368,7 @@ public class JsonSpecs(ITestOutputHelper testOutput)
         file2Name.Should().Be("file2.txt");
     }
 
-    [Fact]
+    [Test]
     public void I_can_parse_JSON_with_leading_whitespace()
     {
         // Act
@@ -385,7 +383,7 @@ public class JsonSpecs(ITestOutputHelper testOutput)
         value.Should().Be("bar");
     }
 
-    [Fact]
+    [Test]
     public void I_can_parse_JSON_with_trailing_whitespace()
     {
         // Act
@@ -400,7 +398,7 @@ public class JsonSpecs(ITestOutputHelper testOutput)
         value.Should().Be("bar");
     }
 
-    [Fact]
+    [Test]
     public void I_can_parse_JSON_with_leading_and_trailing_whitespace()
     {
         // Act
@@ -415,16 +413,17 @@ public class JsonSpecs(ITestOutputHelper testOutput)
         value.Should().Be("bar");
     }
 
-    [Fact]
+    [Test]
     public void I_can_try_to_parse_malformed_JSON_and_get_an_error()
     {
-        // Act & assert
-        var ex = Assert.Throws<InvalidOperationException>(() => Json.Parse("[abc}"));
+        // Act
+        var act = () => Json.Parse("[abc}");
 
-        testOutput.WriteLine(ex.Message);
+        // Assert
+        act.Should().ThrowExactly<InvalidOperationException>();
     }
 
-    [Fact]
+    [Test]
     public void I_can_try_to_safely_parse_malformed_JSON_and_get_null()
     {
         // Act
@@ -434,16 +433,17 @@ public class JsonSpecs(ITestOutputHelper testOutput)
         json.Should().BeNull();
     }
 
-    [Fact]
+    [Test]
     public void I_can_try_to_parse_JSON_with_unexpected_trailing_characters_and_get_an_error()
     {
-        // Act & assert
-        var ex = Assert.Throws<InvalidOperationException>(() => Json.Parse("true_"));
+        // Act
+        var act = () => Json.Parse("true_");
 
-        testOutput.WriteLine(ex.Message);
+        // Assert
+        act.Should().ThrowExactly<InvalidOperationException>();
     }
 
-    [Fact]
+    [Test]
     public void I_can_try_to_extract_a_value_of_mismatching_type_and_get_an_error()
     {
         // Arrange
@@ -452,19 +452,18 @@ public class JsonSpecs(ITestOutputHelper testOutput)
             "null"
         );
 
-        // Act & assert
-        var ex1 = Assert.ThrowsAny<InvalidOperationException>(() => json.GetBool());
+        // Act
+        var actBool = () => json.GetBool();
+        var actNumber = () => json.GetNumber();
+        var actString = () => json.GetString();
 
-        var ex2 = Assert.ThrowsAny<InvalidOperationException>(() => json.GetNumber());
-
-        var ex3 = Assert.ThrowsAny<InvalidOperationException>(() => json.GetString());
-
-        testOutput.WriteLine(ex1.Message);
-        testOutput.WriteLine(ex2.Message);
-        testOutput.WriteLine(ex3.Message);
+        // Assert
+        actBool.Should().Throw<InvalidOperationException>();
+        actNumber.Should().Throw<InvalidOperationException>();
+        actString.Should().Throw<InvalidOperationException>();
     }
 
-    [Fact]
+    [Test]
     public void I_can_try_to_safely_extract_a_value_of_mismatching_type_and_get_null()
     {
         // Arrange
@@ -484,7 +483,7 @@ public class JsonSpecs(ITestOutputHelper testOutput)
         asString.Should().BeNull();
     }
 
-    [Fact]
+    [Test]
     public void I_can_try_to_extract_a_non_existing_child_of_an_array_and_get_an_error()
     {
         // Arrange
@@ -495,16 +494,16 @@ public class JsonSpecs(ITestOutputHelper testOutput)
             """
         );
 
-        // Act & assert
-        var ex1 = Assert.ThrowsAny<InvalidOperationException>(() => json.GetChild(-1));
+        // Act
+        var act1 = () => json.GetChild(-1);
+        var act2 = () => json.GetChild(5);
 
-        var ex2 = Assert.ThrowsAny<InvalidOperationException>(() => json.GetChild(5));
-
-        testOutput.WriteLine(ex1.Message);
-        testOutput.WriteLine(ex2.Message);
+        // Assert
+        act1.Should().Throw<InvalidOperationException>();
+        act2.Should().Throw<InvalidOperationException>();
     }
 
-    [Fact]
+    [Test]
     public void I_can_try_to_safely_extract_a_non_existing_child_of_an_array_and_get_null()
     {
         // Arrange
@@ -524,7 +523,7 @@ public class JsonSpecs(ITestOutputHelper testOutput)
         child2.Should().BeNull();
     }
 
-    [Fact]
+    [Test]
     public void I_can_try_to_extract_a_non_existing_child_of_an_object_and_get_an_error()
     {
         // Arrange
@@ -535,13 +534,14 @@ public class JsonSpecs(ITestOutputHelper testOutput)
             """
         );
 
-        // Act & assert
-        var ex = Assert.ThrowsAny<InvalidOperationException>(() => json.GetChild("baz"));
+        // Act
+        var act = () => json.GetChild("baz");
 
-        testOutput.WriteLine(ex.Message);
+        // Assert
+        act.Should().Throw<InvalidOperationException>();
     }
 
-    [Fact]
+    [Test]
     public void I_can_try_to_safely_extract_a_non_existing_child_of_an_object_and_get_null()
     {
         // Arrange
