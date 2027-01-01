@@ -1,6 +1,6 @@
 # QuickJson
 
-[![Status](https://img.shields.io/badge/status-maintenance-ffd700.svg)](https://github.com/Tyrrrz/.github/blob/prime/docs/project-status.md)
+[![Status](https://img.shields.io/badge/status-discontinued-e4181c.svg)](https://github.com/Tyrrrz/.github/blob/master/docs/project-status.md)
 [![Build](https://img.shields.io/github/actions/workflow/status/Tyrrrz/QuickJson/main.yml?branch=prime)](https://github.com/Tyrrrz/QuickJson/actions)
 [![Coverage](https://img.shields.io/codecov/c/github/Tyrrrz/QuickJson/prime)](https://codecov.io/gh/Tyrrrz/QuickJson)
 [![Version](https://img.shields.io/nuget/v/QuickJson.svg)](https://nuget.org/packages/QuickJson)
